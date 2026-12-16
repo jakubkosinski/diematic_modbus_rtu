@@ -42,15 +42,17 @@ Put a map in the app's configuration folder (reachable through the Samba or SSH 
 
 ## Publishing
 
-The repository URL and image name point at `jakubkosinski` on GitHub. Before the first release:
+For every release:
 
-1. Make sure the tag matches `version` in `diematic_modbus/config.yaml`, then push `vX.Y.Z`.
-   `.github/workflows/app-image.yml` builds the image for amd64 and arm64, checks the version and
-   publishes it to GitHub Container Registry. Make the package public so Home Assistant can pull it.
-2. Bump `version` and `CHANGELOG.md` for every release; Home Assistant offers the update when the
-   version changes.
+1. Set the new version in `pyproject.toml`, `src/diematic/__init__.py` and
+   `diematic_modbus/config.yaml`, describe it in `diematic_modbus/CHANGELOG.md`, and push to
+   `master`. Home Assistant offers the update when the version in `config.yaml` changes.
+2. Publish a GitHub release with the tag `vX.Y.Z`. The tag must match the version in `config.yaml`.
 
-The workflows have not been run yet.
+The tag starts `.github/workflows/app-image.yml`, which publishes the image of the app,
+`ghcr.io/jakubkosinski/diematic-modbus-app`. The release starts
+`.github/workflows/docker-image.yml`, which publishes the standalone image,
+`ghcr.io/jakubkosinski/diematic-modbus`. Both are built for amd64 and arm64.
 
 To test an image locally, build it from the repository root (the build needs `src/`):
 
