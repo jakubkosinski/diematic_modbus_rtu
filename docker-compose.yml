@@ -1,7 +1,6 @@
 services:
   diematic:
-    build: .
-    image: diematic-modbus:latest
+    image: ghcr.io/jakubkosinski/diematic-modbus:latest
     restart: unless-stopped
     env_file: .env
     read_only: true
@@ -31,8 +30,7 @@ services:
   # DIEMATIC_HOST=simulator and DIEMATIC_PORT=5020 in .env.
   simulator:
     profiles: [sim]
-    build: .
-    image: diematic-modbus:latest
+    image: ghcr.io/jakubkosinski/diematic-modbus:latest
     restart: unless-stopped
     command: ["simulate", "--host", "0.0.0.0", "--port", "5020"]
     healthcheck:
