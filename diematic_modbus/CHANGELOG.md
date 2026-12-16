@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.4
+
+- No changes in the app itself. The bridge is now also published as a standalone Docker image,
+  `ghcr.io/jakubkosinski/diematic-modbus`, for use without Home Assistant OS.
+
 ## 0.2.3
 
 - The *Boiler error* sensor now shows an unknown state when the boiler reports a code that is not
