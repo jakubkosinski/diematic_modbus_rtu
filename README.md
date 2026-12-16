@@ -32,6 +32,14 @@ Add `--profile broker` for a local Mosquitto, or `--profile sim` for a simulated
 things out without hardware ([development](docs/development.md)). Entities appear in Home
 Assistant through MQTT discovery as soon as the first values have been read.
 
+Compose builds the image from the sources. Every release is also published as a ready image for
+amd64 and arm64, so the repository is not needed:
+
+```bash
+docker run -d --name diematic --restart unless-stopped --env-file .env \
+  ghcr.io/jakubkosinski/diematic-modbus:latest
+```
+
 For Home Assistant OS use the app: [docs/haos-app.md](docs/haos-app.md).
 
 ## Without Docker
